@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 
 import sys
-from collections import Counter
 from functools import reduce
 
 
@@ -43,8 +42,9 @@ def create_histogram(ids: list[int]) -> dict[int, int]:
 def main():
     filename = sys.argv[1]
     histogram = create_histogram(list_ids(filename))
-    top_three = [k for k, _ in Counter(histogram).most_common(3)]
-    print(reduce(lambda prev, curr: prev * curr, top_three))
+    sorted_ids: list[int] = sorted(histogram, key=histogram.get, reverse=True)
+    printf("Top three %d", reduce(lambda prev, curr: prev * curr, sorted_ids[:3]))
+    printf("Bottom three %d", reduce(lambda prev, curr: prev * curr, sorted_ids[-3:]))
 
 
 if __name__ == "__main__":
