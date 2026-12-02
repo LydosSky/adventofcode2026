@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 
+import sys
+from collections import Counter
+from functools import reduce
+
 
 def list_ids(filename: str) -> list[int]:
     """Return a list of ids from the filename.
@@ -36,3 +40,12 @@ def create_histogram(ids: list[int]) -> dict[int, int]:
     return histogram
 
 
+def main():
+    filename = sys.argv[1]
+    histogram = create_histogram(list_ids(filename))
+    top_three = [k for k, _ in Counter(histogram).most_common(3)]
+    print(reduce(lambda prev, curr: prev * curr, top_three))
+
+
+if __name__ == "__main__":
+    main()
