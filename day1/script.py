@@ -18,3 +18,21 @@ def list_ids(filename: str) -> list[int]:
             return [int(line) for line in f.read().split()]
     except Exception:
         raise FileNotFoundError
+
+
+def create_histogram(ids: list[int]) -> dict[int, int]:
+    """Create a histogram from list of ids.
+
+    Args:
+        ids (list[int]): ids to be counted.
+
+    Returns:
+        dict[int, int]: Maps each id to its number of occurences.
+            Empty if ids is empty.
+    """
+    histogram: dict[int, int] = {}
+    for i in ids:
+        histogram[i] = histogram.get(i, 0) + 1
+    return histogram
+
+
