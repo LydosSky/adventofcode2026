@@ -47,9 +47,32 @@ def calculate_distance(start: str, end: str) -> int:
     return dist + 6 if dist <= 0 else dist
 
 
+def total_distance(programs: list[str]) -> list[int]:
+    """Return the total distance the robot travels for each program.
+
+    Args:
+        programs (list[str]): Programs for the robot to follow, each a
+            string of move commands.
+
+    Returns:
+        list[int]: Total distance traveled per program, in the same order as programs.
+    """
+    distances = []
+    for program in programs:
+        dist = calculate_distance("r", program[0])
+        start = 0
+        end = 1
+        while end < len(program):
+            dist += calculate_distance(program[start], program[end])
+            start += 1
+            end += 1
+        distances.append(dist)
+    return distances
+
+
 def main():
     filename = sys.argv[1]
-    print(list_programs(filename))
+    print(total_distance(list_programs(filename)))
 
 
 if __name__ == "__main__":
