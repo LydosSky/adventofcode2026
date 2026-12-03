@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import unittest
-from script import list_programs, calculate_distance
+from script import list_programs, calculate_distance, total_distance
 
 
 class TestReadRobotPrograms(unittest.TestCase):
@@ -38,3 +38,11 @@ class TestCalculateDistance(unittest.TestCase):
         self.assertEqual(calculate_distance("v", "y"), 3)
         self.assertEqual(calculate_distance("v", "g"), 4)
         self.assertEqual(calculate_distance("v", "b"), 5)
+
+
+class TestTotalDistance(unittest.TestCase):
+    def setUp(self):
+        self.programs = list_programs("./testinput.txt")
+
+    def test_testinputs(self):
+        self.assertEqual(total_distance(self.programs), [16, 11, 30, 35])
