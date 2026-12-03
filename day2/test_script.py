@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import unittest
-from script import list_programs
+from script import list_programs, calculate_distance
 
 
 class TestReadRobotPrograms(unittest.TestCase):
@@ -14,3 +14,27 @@ class TestReadRobotPrograms(unittest.TestCase):
     def test_filenotfound_error(self):
         with self.assertRaises(FileNotFoundError):
             list_programs("what???")
+
+
+class TestCalculateDistance(unittest.TestCase):
+    def test_same_color_distance(self):
+        self.assertEqual(calculate_distance("r", "r"), 6)
+        self.assertEqual(calculate_distance("o", "o"), 6)
+        self.assertEqual(calculate_distance("y", "y"), 6)
+        self.assertEqual(calculate_distance("g", "g"), 6)
+        self.assertEqual(calculate_distance("b", "b"), 6)
+        self.assertEqual(calculate_distance("v", "v"), 6)
+
+    def test_distances(self):
+        self.assertEqual(calculate_distance("r", "o"), 1)
+        self.assertEqual(calculate_distance("r", "y"), 2)
+        self.assertEqual(calculate_distance("r", "g"), 3)
+        self.assertEqual(calculate_distance("r", "b"), 4)
+        self.assertEqual(calculate_distance("r", "v"), 5)
+
+    def test_more_distances(self):
+        self.assertEqual(calculate_distance("v", "r"), 1)
+        self.assertEqual(calculate_distance("v", "o"), 2)
+        self.assertEqual(calculate_distance("v", "y"), 3)
+        self.assertEqual(calculate_distance("v", "g"), 4)
+        self.assertEqual(calculate_distance("v", "b"), 5)
