@@ -8,7 +8,7 @@ class TestReadRobotPrograms(unittest.TestCase):
     def test_read_testinputs(self):
         self.assertEqual(len(list_programs("./testinput.txt")), 4)
 
-    def test_read_inpute(self):
+    def test_read_input(self):
         self.assertEqual(len(list_programs("./input.txt")), 1)
 
     def test_filenotfound_error(self):
@@ -49,9 +49,20 @@ class TestTotalDistance(unittest.TestCase):
 
 
 class TestRearrangePrograms(unittest.TestCase):
-
-    def rearrange_examples(self):
+    def test_rearrange_examples(self):
         self.assertEqual(rearrange_program("rybryb"), "rrbbyy")
         self.assertEqual(rearrange_program("vrvbvg"), "rvvvbg")
         self.assertEqual(rearrange_program("groovyyoyo"), "rvgyyyoooo")
         self.assertEqual(rearrange_program("roygbvroygbvroygbv"), "rrrvvvbbbgggyyyooo")
+
+
+class TestRearrangedTotalDistance(unittest.TestCase):
+    def setUp(self):
+        self.programs = [
+            rearrange_program(program)
+            for program in list_programs("parttwoexamples.txt")
+        ]
+
+    def test_given_examples(self):
+        print("hELLO")
+        self.assertEqual(total_distance(self.programs, True), [32, 33, 55, 103])
