@@ -3,6 +3,7 @@
 
 from enum import IntEnum
 import sys
+from collections import Counter
 
 
 class Waypoint(IntEnum):
@@ -68,6 +69,20 @@ def total_distance(programs: list[str]) -> list[int]:
             end += 1
         distances.append(dist)
     return distances
+
+
+def rearrange_program(program: str) -> str:
+    """Rearrange given program to travel maximum distance.
+    example: rybryb -> rrbbyy
+
+    Args:
+        program (str): program to rearrange
+
+    Returns:
+        str: maximum distance program
+    """
+    hist = Counter(program)
+    return "".join(letter * hist[letter] for letter in "rvbgyo")
 
 
 def main():
