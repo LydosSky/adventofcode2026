@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 
 import unittest
-from script import list_programs, calculate_distance, total_distance
+from script import list_programs, calculate_distance, rearrange_program, total_distance
 
 
 class TestReadRobotPrograms(unittest.TestCase):
@@ -46,3 +46,12 @@ class TestTotalDistance(unittest.TestCase):
 
     def test_testinputs(self):
         self.assertEqual(total_distance(self.programs), [16, 11, 30, 35])
+
+
+class TestRearrangePrograms(unittest.TestCase):
+
+    def rearrange_examples(self):
+        self.assertEqual(rearrange_program("rybryb"), "rrbbyy")
+        self.assertEqual(rearrange_program("vrvbvg"), "rvvvbg")
+        self.assertEqual(rearrange_program("groovyyoyo"), "rvgyyyoooo")
+        self.assertEqual(rearrange_program("roygbvroygbvroygbv"), "rrrvvvbbbgggyyyooo")
